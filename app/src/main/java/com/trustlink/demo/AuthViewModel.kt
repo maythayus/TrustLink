@@ -52,7 +52,26 @@ data class UiState(
 class AuthViewModel(application: Application) : AndroidViewModel(application) {
 
     private val store = EnrollmentStore(application)
-    private val analyzer = GeminiRiskAnalyzer()
+    private var analyzer = buildAnalyzer()
+
+    /** The key the user saved in the app wins; debug builds may fall back to a local dev key. */
+    private fun buildAnalyzer(): GeminiRiskAnalyzer =
+        GeminiRiskAnalyzer(apiKey = store.geminiApiKey().ifBlank { BuildConfig.GEMINI_API_KEY })
+
+    /** Saves (or, when blank, removes) the user's own Gemini API key. */
+    fun setGeminiApiKey(key: String) {
+        store.saveGeminiApiKey(key)
+        analyzer = buildAnalyzer()
+        _state.update {
+            it.copy(
+                geminiConfigured = analyzer.isModelConfigured,
+                message = string(
+                    if (analyzer.isModelConfigured) R.string.msg_gemini_key_saved
+                    else R.string.msg_gemini_key_removed
+                ),
+            )
+        }
+    }
 
     private val _state = MutableStateFlow(
         UiState(

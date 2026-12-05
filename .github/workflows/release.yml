@@ -17,10 +17,19 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Build release (unsigned)
+      - name: Unit tests
         run: |
           chmod +x ./gradlew
-          ./gradlew :app:assembleRelease --no-daemon
+          ./gradlew :app:testDebugUnitTest --no-daemon
+      - name: Build release (unsigned)
+        run: ./gradlew :app:assembleRelease --no-daemon
+      - name: Check that no Google API key is embedded
+        run: |
+          UNSIGNED="$(find app/build/outputs/apk/release -name '*.apk' | head -1)"
+          if unzip -p "$UNSIGNED" '*.dex' | grep -a -q -E 'AIza[0-9A-Za-z_-]{35}'; then
+            echo "::error::A Google API key was found in the release APK"; exit 1
+          fi
+          echo "No API key in the release APK"
       - name: Sign APK
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}

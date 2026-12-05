@@ -51,4 +51,13 @@
 
     <string name="biometric_title">Confirmer votre identité</string>
     <string name="biometric_subtitle">Signature de la demande d\'authentification</string>
+
+    <string name="gemini_key_title">Clé API Gemini (facultative)</string>
+    <string name="gemini_key_status_set">Une clé est enregistrée sur cet appareil (chiffrée). L\'analyse de risque Gemini est active.</string>
+    <string name="gemini_key_status_unset">Aucune clé : l\'analyse de risque utilise les règles locales. Collez votre propre clé Google AI Studio pour activer Gemini. Elle est stockée chiffrée sur cet appareil uniquement.</string>
+    <string name="gemini_key_hint">Votre clé API Gemini</string>
+    <string name="action_save_key">Enregistrer la clé</string>
+    <string name="action_remove_key">Supprimer la clé</string>
+    <string name="msg_gemini_key_saved">Clé Gemini enregistrée sur cet appareil</string>
+    <string name="msg_gemini_key_removed">Clé Gemini supprimée : règles locales utilisées</string>
 </resources>
