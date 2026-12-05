@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -18,17 +19,24 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import com.trustlink.demo.R
 import com.trustlink.demo.Step
@@ -45,6 +53,7 @@ fun TrustLinkScreen(
     onAuthenticate: () -> Unit,
     onCancel: () -> Unit,
     onReset: () -> Unit,
+    onSaveGeminiKey: (String) -> Unit,
 ) {
     Scaffold(topBar = { TopAppBar(title = { Text(stringResource(R.string.app_title)) }) }) { padding ->
         Column(
@@ -99,6 +108,8 @@ fun TrustLinkScreen(
                 )
             }
 
+            GeminiKeyCard(configured = state.geminiConfigured, onSave = onSaveGeminiKey)
+
             Spacer(Modifier.height(4.dp))
 
             when {
@@ -124,6 +135,54 @@ fun TrustLinkScreen(
                     ) { Text(stringResource(R.string.action_authenticate)) }
                     OutlinedButton(onClick = onReset, modifier = Modifier.fillMaxWidth()) {
                         Text(stringResource(R.string.action_reset))
+                    }
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Optional Gemini key entered by the user. The release APK ships without any key; the key typed
+ * here is stored encrypted on the device and never displayed again.
+ */
+@Composable
+private fun GeminiKeyCard(configured: Boolean, onSave: (String) -> Unit) {
+    var key by remember { mutableStateOf("") }
+
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(
+                stringResource(R.string.gemini_key_title),
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.SemiBold,
+            )
+            Text(
+                stringResource(
+                    if (configured) R.string.gemini_key_status_set else R.string.gemini_key_status_unset
+                ),
+                style = MaterialTheme.typography.bodySmall,
+            )
+            OutlinedTextField(
+                value = key,
+                onValueChange = { key = it },
+                label = { Text(stringResource(R.string.gemini_key_hint)) },
+                singleLine = true,
+                visualTransformation = PasswordVisualTransformation(),
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = KeyboardType.Password,
+                    autoCorrect = false,
+                ),
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(
+                    onClick = { onSave(key); key = "" },
+                    enabled = key.isNotBlank(),
+                ) { Text(stringResource(R.string.action_save_key)) }
+                if (configured) {
+                    OutlinedButton(onClick = { onSave(""); key = "" }) {
+                        Text(stringResource(R.string.action_remove_key))
                     }
                 }
             }

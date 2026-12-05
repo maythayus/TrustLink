@@ -59,8 +59,21 @@ class EnrollmentStore(context: Context) {
             ?.mapNotNull { it.toLongOrNull() }
             ?: emptyList()
 
+    /** User-supplied Gemini API key, kept only in encrypted storage on this device. */
+    fun geminiApiKey(): String = prefs.getString(KEY_GEMINI, "").orEmpty()
+
+    fun saveGeminiApiKey(key: String) {
+        val trimmed = key.trim()
+        if (trimmed.isEmpty()) {
+            prefs.edit().remove(KEY_GEMINI).apply()
+        } else {
+            prefs.edit().putString(KEY_GEMINI, trimmed).apply()
+        }
+    }
+
     private companion object {
         const val KEY_ENROLLMENT = "enrollment"
         const val KEY_HISTORY = "auth_history"
+        const val KEY_GEMINI = "gemini_api_key"
     }
 }

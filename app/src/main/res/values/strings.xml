@@ -52,4 +52,13 @@
 
     <string name="biometric_title">Confirm your identity</string>
     <string name="biometric_subtitle">Signing the authentication request</string>
+
+    <string name="gemini_key_title">Gemini API key (optional)</string>
+    <string name="gemini_key_status_set">A key is saved on this device (encrypted). Gemini risk analysis is on.</string>
+    <string name="gemini_key_status_unset">No key: risk analysis uses local rules. Paste your own key from Google AI Studio to enable Gemini. It is stored encrypted on this device only.</string>
+    <string name="gemini_key_hint">Your Gemini API key</string>
+    <string name="action_save_key">Save key</string>
+    <string name="action_remove_key">Remove key</string>
+    <string name="msg_gemini_key_saved">Gemini key saved on this device</string>
+    <string name="msg_gemini_key_removed">Gemini key removed: local rules in use</string>
 </resources>

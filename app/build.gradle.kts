@@ -21,13 +21,20 @@ android {
         applicationId = "com.MaythayusCorp.trustlink"
         minSdk = 26
         targetSdk = 34
-        versionCode = 1
-        versionName = "0.1.0"
-        buildConfigField("String", "GEMINI_API_KEY", "\"$geminiApiKey\"")
+        versionCode = 2
+        versionName = "0.2.0"
     }
 
     buildTypes {
+        debug {
+            // Developer convenience only: a key from local.properties / the environment is
+            // compiled into DEBUG builds. Never distribute a debug APK built with a key.
+            buildConfigField("String", "GEMINI_API_KEY", "\"$geminiApiKey\"")
+        }
         release {
+            // Release APKs never contain an API key: anything compiled into an APK can be
+            // extracted. Users paste their own key in the app (stored encrypted on the device).
+            buildConfigField("String", "GEMINI_API_KEY", "\"\"")
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }

@@ -30,6 +30,7 @@ class MainActivity : FragmentActivity() {
                     onAuthenticate = { viewModel.startAuthentication(this) },
                     onCancel = viewModel::cancel,
                     onReset = viewModel::resetEnrollment,
+                    onSaveGeminiKey = viewModel::setGeminiApiKey,
                 )
             }
         }

@@ -40,11 +40,16 @@ sdk.dir=/path/to/Android/Sdk
 GEMINI_API_KEY=your_key
 ```
 
-The key is injected into `BuildConfig.GEMINI_API_KEY`. Without a key the app runs in
+**Release APKs never contain an API key.** Since v0.2.0, each user pastes their own Gemini key
+in the app ("Gemini API key" card); it is stored encrypted on the device
+(`EncryptedSharedPreferences`) and never displayed again. Without a key the app runs in
 local-rules mode.
 
+The `GEMINI_API_KEY` from `local.properties` (or the environment) is compiled into **debug**
+builds only, as a developer convenience. Never share a debug APK built with your key.
+
 > In production the Gemini call belongs **server-side**: an API key shipped inside an APK is
-> extractable. It lives client-side here to keep the prototype self-contained.
+> extractable.
 
 ## Build
 
